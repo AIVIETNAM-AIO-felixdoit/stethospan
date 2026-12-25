@@ -7,12 +7,14 @@
 **Stethospan helps bridge inspectors decide where to look first: it listens to how a steel truss bridge vibrates, names the member that is losing steel, and works out how heavy a truck may still cross.**
 
 [![Live demo](https://img.shields.io/badge/demo-stethospan.vercel.app-3f7f6c)](https://stethospan.vercel.app)
+[![Demo video](https://img.shields.io/badge/video-2%20min-b5402a?logo=youtube&logoColor=white)](https://youtu.be/A_fM8KRHzbg)
 [![React](https://img.shields.io/badge/React-19-20232a?logo=react)](https://react.dev)
 [![Three.js](https://img.shields.io/badge/Three.js-0.188-000000?logo=threedotjs)](https://threejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f5b800)](LICENSE)
 
 - **[Live demo](https://stethospan.vercel.app)**: runs in the browser, no account, no install
+- **[Demo video](https://youtu.be/A_fM8KRHzbg)** (2 min 5 s)
 - **[Blind trial results](https://stethospan.vercel.app/#trials)**: how often it is right, and where it fails
 - Built from scratch for the **Smart Infrastructure & Urban Innovation Challenge 2027** (Global Innovation League, Devpost), December 25 to 26, 2026
 - Tracks: Infrastructure Monitoring & AI, Civil & Structural Engineering

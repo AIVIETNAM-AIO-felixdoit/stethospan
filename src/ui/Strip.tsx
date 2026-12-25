@@ -6,7 +6,9 @@ const INK = '#14262b', GRID = '#c5d2d3', BEFORE = '#7f9298', AFTER = '#b5402a'
 function useCanvas(draw: (g: CanvasRenderingContext2D, w: number, h: number) => boolean | void, deps: unknown[]) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
-    const c = ref.current!, g = c.getContext('2d')!
+    const c = ref.current
+    if (!c) return // the table is showing instead of the chart
+    const g = c.getContext('2d')!
     let id = 0
     const frame = () => {
       const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio)
@@ -90,7 +92,7 @@ function Spectrum() {
         </div>
         {table ? (
           <div className="mt-1 h-[118px] overflow-auto"><table className="text-[15px]"><tbody>
-            {([['Earlier, Hz', freq.before.map((f) => f.toFixed(3))], ['Now, Hz', freq.after.map((f) => f.toFixed(3))], ['Change', freq.after.map((f, i) => `${((f / freq.before[i] - 1) * 100).toFixed(2)}%`)]] as const).map(([h, v]) => <tr key={h}><th className="pr-5 text-left font-semibold">{h}</th>{v.map((x, i) => <td key={i} className="pr-4 text-right tabular-nums">{x}</td>)}</tr>)}
+            {([['Earlier, Hz', freq.before.map((f) => f.toFixed(3))], ['Now, Hz', freq.after.map((f) => f.toFixed(3))], ['Change', freq.after.map((f, i) => `${((f / freq.before[i] - 1) * 100).toFixed(2)}%`)]] as const).map(([h, v]) => <tr key={h}><th className="whitespace-nowrap pr-5 text-left font-semibold">{h}</th>{v.map((x, i) => <td key={i} className="pr-4 text-right tabular-nums">{x}</td>)}</tr>)}
           </tbody></table></div>
         ) : (
           <canvas ref={ref} className="mt-1 h-[118px] w-full" role="img" aria-label="Vibration spectrum from 0 to 14 hertz, earlier visit and now"
