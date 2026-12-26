@@ -94,7 +94,7 @@ export default function Scene() {
   const trucks = useMemo<TruckState[]>(() => [{ ...EAST, front: 14, tonnes: 33 }, { ...WEST, front: SPAN + 40, tonnes: 33 }], [])
   return (
     <Canvas shadows="percentage" dpr={[1, 1.75]} camera={{ position: HOME.eye, fov: 38, near: 0.5, far: 1000 }} gl={{ antialias: true, powerPreference: 'high-performance' }}
-      onPointerMissed={() => useStore.getState().pick(null)} aria-label="3D model of the bridge. Drag to look around.">
+      onPointerMissed={() => useStore.getState().pick(null)} role="img" aria-label="3D model of the bridge. Drag to look around.">
       <fogExp2 attach="fog" args={[FOG, 0.0042]} />
       <hemisphereLight args={['#dcebef', '#7d7a5c', 1.5]} />
       <directionalLight position={SUN} intensity={2.6} color="#fff0d6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.05} shadow-camera-left={-55} shadow-camera-right={55} shadow-camera-top={40} shadow-camera-bottom={-40} shadow-camera-near={10} shadow-camera-far={190} />

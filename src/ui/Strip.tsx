@@ -91,7 +91,7 @@ function Spectrum() {
           <button className="text-link ml-auto text-[15px]" onClick={() => setTable(!table)}>{table ? 'Show the chart' : 'Show the numbers'}</button>
         </div>
         {table ? (
-          <div className="mt-1 h-[118px] overflow-auto"><table className="text-[15px]"><tbody>
+          <div tabIndex={0} role="group" aria-label="Frequency table, earlier visit and now" className="mt-1 h-[118px] overflow-auto"><table className="text-[15px]"><tbody>
             {([['Earlier, Hz', freq.before.map((f) => f.toFixed(3))], ['Now, Hz', freq.after.map((f) => f.toFixed(3))], ['Change', freq.after.map((f, i) => `${((f / freq.before[i] - 1) * 100).toFixed(2)}%`)]] as const).map(([h, v]) => <tr key={h}><th className="whitespace-nowrap pr-5 text-left font-semibold">{h}</th>{v.map((x, i) => <td key={i} className="pr-4 text-right tabular-nums">{x}</td>)}</tr>)}
           </tbody></table></div>
         ) : (

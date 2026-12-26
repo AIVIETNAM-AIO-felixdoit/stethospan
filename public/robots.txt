@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stethospan.vercel.app/sitemap.xml
